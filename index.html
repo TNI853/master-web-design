@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Master Website Design creates modern, mobile-friendly websites for small businesses in Essex and across the UK."
+  >
+  <title>Master Website Design | Websites for Small Businesses</title>
+
+  <style>
+    :root {
+      --navy-dark: #071f35;
+      --navy: #0b2d4d;
+      --blue: #1468a0;
+      --light-blue: #e8f5fb;
+      --gold: #c79a32;
+      --gold-light: #f4e2b4;
+      --white: #ffffff;
+      --text: #243746;
+      --muted: #5d6b76;
+      --border: #d8e2e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy);
+      line-height: 1.18;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    h3 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.97);
+    }
+
+    .header-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 5px 14px rgba(11, 45, 77, 0.22);
+    }
+
+    .brand-icon span {
+      display: block;
+      width: 6px;
+      background: var(--white);
+      border-radius: 3px 3px 1px 1px;
+    }
+
+    .brand-icon span:nth-child(1) {
+      height: 13px;
+    }
+
+    .brand-icon span:nth-child(2) {
+      height: 21px;
+    }
+
+    .brand-icon span:nth-child(3) {
+      height: 29px;
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      letter-spacing: 0.8px;
+    }
+
+    .brand-name span {
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .brand-name strong {
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      color: var(--navy);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav a:hover,
+    .nav a:focus {
+      color: var(--blue);
+    }
+
+    .hero {
+      padding: 96px 0;
+      background:
+        linear-gradient(120deg, rgba(232, 245, 251, 0.96), rgba(255, 255, 255, 0.94)),
+        var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-text {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .button-primary:hover,
+    .button-primary:focus {
+      color: var(--navy);
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .button-secondary {
+      color: var(--navy);
+      background: var(--white);
+      border-color: var(--navy);
+    }
+
+    .button-secondary:hover,
+    .button-secondary:focus {
+      color: var(--navy);
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .hero-card {
+      padding: 30px;
+      border-top: 5px solid var(--gold);
+      border-radius: 12px;
+      background: var(--navy);
+      box-shadow: 0 18px 36px rgba(7, 31, 53, 0.18);
+    }
+
+    .hero-card h2 {
+      color: var(--white);
+      font-size: 1.55rem;
+    }
+
+    .hero-card p {
+      margin-bottom: 0;
+      color: #dceaf4;
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-alt {
+      background: #f6fafc;
+    }
+
+    .section-intro {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+
+    .section-intro p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 10px 24px rgba(7, 31, 53, 0.06);
+    }
+
+    .service-card p {
+      color: var(--muted);
+    }
+
+    .service-card .service-actions {
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .service-card .button {
+      width: 100%;
+      color: var(--navy);
+      background: var(--light-blue);
+      border-color: #d2e9f5;
+    }
+
+    .service-card .button:hover,
+    .service-card .button:focus {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .process-card {
+      padding: 24px;
+      border-left: 4px solid var(--gold);
+      background: var(--white);
+    }
+
+    .process-number {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-panel {
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--light-blue);
+    }
+
+    .about-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-details {
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--light-blue);
+      color: var(--navy);
+    }
+
+    .contact-details h2 {
+      color: var(--navy);
+    }
+
+    .contact-details p {
+      color: var(--text);
+    }
+
+    .contact-details a {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .contact-details a:hover,
+    .contact-details a:focus {
+      color: var(--gold);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bdcbd5;
+      border-radius: 6px;
+      color: var(--text);
+      background: var(--white);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid rgba(20, 104, 160, 0.2);
+      border-color: var(--blue);
+    }
+
+    .contact-form .button {
+      justify-self: start;
+    }
+
+    .site-footer {
+      padding: 28px 0;
+      color: #dceaf4;
+      background: var(--navy-dark);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .modal.is-open {
+      display: flex;
+    }
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 31, 53, 0.76);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-content {
+      position: relative;
+      z-index: 1;
+      width: min(650px, 100%);
+      max-height: min(720px, 88vh);
+      overflow-y: auto;
+      padding: 42px;
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      animation: modalAppear 0.25s ease-out;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 16px;
+    }
+
+    .modal-content p:not(.eyebrow) {
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .modal-list {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 28px;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 13px;
+      right: 16px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: var(--light-blue);
+      color: var(--navy-dark);
+      font-size: 1.7rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus {
+      background: var(--gold-light);
+    }
+
+    @keyframes modalAppear {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .services-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        gap: 4px;
+        padding: 9px;
+      }
+
+      .brand-icon span {
+        width: 5px;
+      }
+
+      .brand-icon span:nth-child(1) {
+        height: 10px;
+      }
+
+      .brand-icon span:nth-child(2) {
+        height: 16px;
+      }
+
+      .brand-icon span:nth-child(3) {
+        height: 22px;
+      }
+
+      .brand-name span {
+        font-size: 11px;
+      }
+
+      .brand-name strong {
+        font-size: 16px;
+      }
+
+      .header-content {
+        min-height: 68px;
+        padding: 10px 0;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .modal-content {
+        padding: 38px 24px 28px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="#home" class="brand" aria-label="Master Website Design home">
+        <div class="brand-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="brand-name">
+          <span>MASTER</span>
+          <strong>WEBSITE DESIGN</strong>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Websites for small businesses</p>
+          <h1>Professional websites that help your business get noticed.</h1>
+          <p class="hero-text">
+            Master Website Design creates clear, modern and mobile-friendly websites
+            for local businesses in Essex and across the UK.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">Start your project</a>
+            <a class="button button-secondary" href="#services">Explore services</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Built for your customers</h2>
+          <p>
+            A focused website that explains your services, looks professional on every
+            device and makes it simple for people to contact you.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Services</p>
+          <h2>Simple services with a strong business focus</h2>
+          <p>
+            Choose the support you need, from a new website to ongoing improvements
+            that help local customers find your business online.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Website Design</h3>
+            <p>
+              Professional websites with clear content, responsive layouts, contact
+              forms and a design that represents your business.
+            </p>
+            <div class="service-actions">
+              <button class="button" type="button" data-modal="website-design-modal">
+                Learn more
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <h3>Website Maintenance</h3>
+            <p>
+              Regular updates for your website content, services, contact details and
+              pages, keeping everything clear and current.
+            </p>
+            <div class="service-actions">
+              <button class="button" type="button" data-modal="maintenance-modal">
+                Learn more
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <h3>Ongoing Local SEO</h3>
+            <p>
+              Practical local SEO improvements designed to support your visibility in
+              search engines and help nearby customers discover your business.
+            </p>
+            <div class="service-actions">
+              <button class="button" type="button" data-modal="seo-modal">
+                Learn more
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">How it works</p>
+          <h2>A straightforward process</h2>
+          <p>
+            The project is organised around your goals, your customers and the
+            information they need before contacting you.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <span class="process-number">01</span>
+            <h3>Discuss</h3>
+            <p>We discuss your business, services, customers and the purpose of your website.</p>
+          </article>
+
+          <article class="process-card">
+            <span class="process-number">02</span>
+            <h3>Design</h3>
+            <p>Your website is structured and designed for clarity, trust and easy navigation.</p>
+          </article>
+
+          <article class="process-card">
+            <span class="process-number">03</span>
+            <h3>Launch</h3>
+            <p>Once approved, the website is published and ready to share with customers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">About Master Website Design</p>
+          <h2>A practical, professional online presence for your business</h2>
+          <p>
+            Your website should be easy to understand, simple to use and built around
+            the action you want visitors to take: call, email or send an enquiry.
+          </p>
+          <p>
+            Master Website Design provides approachable support for small businesses
+            that want a dependable website without unnecessary complexity.
+          </p>
+        </div>
+
+        <aside class="about-panel">
+          <h3>Website foundations include</h3>
+          <p>Mobile-friendly design, clear page structure, contact calls to action and basic technical SEO setup.</p>
+          <p>Ongoing Local SEO can then be added as a separate monthly service.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-details">
+          <p class="eyebrow">Contact</p>
+          <h2>Tell us about your website project</h2>
+          <p>
+            Send an enquiry and describe the website or online support your business needs.
+          </p>
+          <p>
+            Telephone: <a href="tel:+447588055761">+44 7588 055761</a>
+          </p>
+          <p>
+            Email: <a href="mailto:tonj72@hotmail.co.uk">tonj72@hotmail.co.uk</a>
+          </p>
+        </div>
+
+        <form
+          name="website-enquiry"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        action="/thank-you.html"
+	
+          <input type="hidden" name="form-name" value="website-enquiry">
+
+          <p hidden>
+            <label>
+              Do not fill this in:
+              <input name="bot-field">
+            </label>
+          </p>
+
+          <label>
+            Your name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+
+          <label>
+            Email address
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+
+          <label>
+            Telephone number
+            <input type="tel" name="telephone" autocomplete="tel">
+          </label>
+
+          <label>
+            Service you are interested in
+            <select name="service" required>
+              <option value="">Please select</option>
+              <option value="Website Design">Website Design</option>
+              <option value="Website Maintenance">Website Maintenance</option>
+              <option value="Ongoing Local SEO">Ongoing Local SEO</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Tell us about your project
+            <textarea name="message" required></textarea>
+          </label>
+
+          <button class="button button-primary" type="submit">Send enquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <span>© <span id="year"></span> Master Website Design. All rights reserved.</span>
+      <span>Professional websites for small businesses.</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="website-design-modal" aria-hidden="true">
+    <div class="modal-overlay" data-close-modal></div>
+
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="website-design-title">
+      <button class="modal-close" type="button" aria-label="Close window" data-close-modal>&times;</button>
+      <p class="eyebrow">Website Design</p>
+      <h2 id="website-design-title">A website designed around your business</h2>
+      <p>
+        Your website is created to explain what you offer, build trust and give visitors
+        a clear way to contact you.
+      </p>
+      <ul class="modal-list">
+        <li>Responsive design for mobile phones, tablets and computers</li>
+        <li>Clear service information and contact sections</li>
+        <li>Professional layout, colours and typography</li>
+        <li>Basic technical SEO foundations</li>
+      </ul>
+      <a class="button button-primary" href="#contact" data-close-modal>Discuss your website</a>
+    </section>
+  </div>
+
+  <div class="modal" id="maintenance-modal" aria-hidden="true">
+    <div class="modal-overlay" data-close-modal></div>
+
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="maintenance-title">
+      <button class="modal-close" type="button" aria-label="Close window" data-close-modal>&times;</button>
+      <p class="eyebrow">Website Maintenance</p>
+      <h2 id="maintenance-title">Keep your website accurate and up to date</h2>
+      <p>
+        Your website can be updated as your business changes, so customers always see
+        current services, details and information.
+      </p>
+      <ul class="modal-list">
+        <li>Updates to text, services and contact details</li>
+        <li>New pages, sections or announcements when needed</li>
+        <li>Checks for broken links and display issues</li>
+        <li>Ongoing support for small improvements</li>
+      </ul>
+      <a class="button button-primary" href="#contact" data-close-modal>Ask about maintenance</a>
+    </section>
+  </div>
+
+  <div class="modal" id="seo-modal" aria-hidden="true">
+    <div class="modal-overlay" data-close-modal></div>
+
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="seo-title">
+      <button class="modal-close" type="button" aria-label="Close window" data-close-modal>&times;</button>
+      <p class="eyebrow">Ongoing Local SEO</p>
+      <h2 id="seo-title">Help local customers find your business</h2>
+      <p>
+        Local SEO work supports your online visibility with practical improvements to
+        the website and its local business signals.
+      </p>
+      <ul class="modal-list">
+        <li>Review and improvement of key website pages</li>
+        <li>Local search-focused content suggestions</li>
+        <li>Google Business Profile support where required</li>
+        <li>Ongoing checks and practical recommendations</li>
+      </ul>
+      <a class="button button-primary" href="#contact" data-close-modal>Discuss Local SEO</a>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const modalButtons = document.querySelectorAll("[data-modal]");
+      const closeButtons = document.querySelectorAll("[data-close-modal]");
+      const year = document.getElementById("year");
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+
+        if (!modal) {
+          return;
+        }
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal(modal) {
+        if (!modal) {
+          return;
+        }
+
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+      }
+
+      modalButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          openModal(button.dataset.modal);
+        });
+      });
+
+      closeButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          closeModal(button.closest(".modal"));
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal(document.querySelector(".modal.is-open"));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
